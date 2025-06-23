@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: url('../ayudas/fondo.png') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'sans-serif';
+}
+
+
+.custom-header {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 1rem 0;
+  color: white;
+}
+
+.logo-img {
+  height: 100px;
+}
+
+.nav-link {
+  color: #B22222 !important;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.nav-link:hover {
+  filter: brightness(0.7);
+  transform: scale(1.05);
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+
+.carrusel-personalizado {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  overflow: visible;
+  gap: 2rem;
+}
+
+.tarjeta {
+  position: absolute;
+  opacity: 0.5;
+  transition: transform 0.5s ease, z-index 0.5s ease;
+  cursor: pointer;
+}
+
+.tarjeta .card-img-top {
+  height: 65%; 
+  object-fit: cover;
+  border-bottom: 1px solid #ddd;
+}
+
+.tarjeta .card-body {
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.9); 
+  text-align: center;
+}
+
+.tarjeta.active {
+  transform: scale(1.2) translateZ(50px);
+  opacity: 1;
+  z-index: 10;
+}
+
+.btn-danger {
+  background-color: #B22222;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #8B0000;
+}
