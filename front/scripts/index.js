@@ -1,3 +1,5 @@
+const axios = require('axios')
+
 const peliCard = (pelicula) => {
   const div = document.createElement("div");
   div.classList.add("card", "text-center", "p-2", "tarjeta");
@@ -33,12 +35,22 @@ const peliCard = (pelicula) => {
 
 const cardContainer = document.querySelector('#cardContenedor');
 
-$.get("https://students-api.up.railway.app/movies", (data) => {
-  const arrayHTML = data.map(peliCard);
+axios.get('http://localhost:3000/movies')
+  .then((response) => {
+  const arrayHTML = response.data.map(peliCard);
   arrayHTML.forEach(peliHTML => cardContainer.appendChild(peliHTML));
 
   const tarjetas = document.querySelectorAll(".tarjeta");
   let indexCentral = 1;
+
+  
+
+// $.get("https://students-api.up.railway.app/movies", (data) => {
+//   const arrayHTML = data.map(peliCard);
+//   arrayHTML.forEach(peliHTML => cardContainer.appendChild(peliHTML));
+
+//   const tarjetas = document.querySelectorAll(".tarjeta");
+//   let indexCentral = 1;
 
   function actualizarCarrusel() {
     tarjetas.forEach((tarjeta, i) => {
@@ -58,4 +70,7 @@ $.get("https://students-api.up.railway.app/movies", (data) => {
   });
 
   actualizarCarrusel();
-});
+})
+.catch(() => {
+  alert("No se logro encontrar la pelicula, error del servidor")
+})
