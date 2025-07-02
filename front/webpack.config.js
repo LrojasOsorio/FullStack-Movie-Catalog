@@ -1,8 +1,13 @@
-module.exports = {
-    entry: "./scripts/index.js",
+const path = require("path");
 
+module.exports = {
+    entry: {
+        index: "./scripts/index.js",
+        movieForm: "./scripts/moviesForm.js",
+    },
     output: {
         path: __dirname + "/public",
-        filename: "bundle.js",
+        filename: "[name].bundle.js",
     },
+     mode: "development",
 };
